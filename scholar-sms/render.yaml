@@ -1,0 +1,21 @@
+# One-click deploy to Render — https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: scholar-sms
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: node --disable-warning=ExperimentalWarning server/index.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: 22.12.0
+      - key: JWT_SECRET
+        generateValue: true        # Render generates a strong secret for you
+      - key: DB_PATH
+        value: /var/data/scholar.db
+    disk:
+      name: scholar-data           # persists the SQLite file across deploys
+      mountPath: /var/data
+      sizeGB: 1
